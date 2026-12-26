@@ -179,6 +179,40 @@ object WorkLifeAnalytics {
         val startMin = shiftStart.hour * 60 + shiftStart.minute
         val endMin = shiftEnd.hour * 60 + shiftEnd.minute
         val nowMin = now.hour * 60 + now.minute
+
+        // 跨夜班次（如 22:00 - 06:00，结束时间早于开始时间）
+        if (endMin < startMin) {
+            val totalMin = (24 * 60 - startMin) + endMin
+            val isDuring = nowMin >= startMin || nowMin < endMin
+            return if (isDuring) {
+                val elapsed = if (nowMin >= startMin) {
+                    nowMin - startMin
+                } else {
+                    (24 * 60 - startMin) + nowMin
+                }
+                val left = (totalMin - elapsed).coerceAtLeast(1)
+                val pct = ((elapsed * 100) / totalMin).coerceIn(1, 99)
+                val h = left / 60
+                val m = left % 60
+                val txt = if (h > 0) "距下班还剩 ${h} 小时 ${m} 分" else "距下班还剩 ${m} 分钟"
+                val shortTxt = if (h > 0) "距下班 ${h}h${m}m" else "距下班 ${m}m"
+                OffWorkProgress(true, true, pct, txt, shortTxt)
+            } else {
+                val offShiftWindow = startMin - endMin
+                val minutesSinceEnd = nowMin - endMin
+                val justOffWindow = minOf(60, offShiftWindow / 2)
+                if (minutesSinceEnd == 0 || minutesSinceEnd < justOffWindow) {
+                    OffWorkProgress(true, false, 100, "今日已到下班时间", "")
+                } else {
+                    val left = startMin - nowMin
+                    val h = left / 60
+                    val m = left % 60
+                    val txt = if (h > 0) "距上班还有 ${h} 小时 ${m} 分" else "距上班还有 ${m} 分钟"
+                    OffWorkProgress(true, false, 0, txt, "")
+                }
+            }
+        }
+
         val totalMin = (endMin - startMin).coerceAtLeast(1)
 
         return when {
@@ -307,5 +341,29 @@ object WorkLifeAnalytics {
             estimatedPay = pay,
             monthWorkdays = monthWorkdays
         )
+    }
+
+    private val overtimeRegex = Regex(
+        "^(?:加班\\s*)?([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*(?:个?小时|时|hrs?|h)?$",
+        RegexOption.IGNORE_CASE
+    )
+
+    fun parseOvertimeHours(raw: String?): Float {
+        if (raw.isNullOrBlank()) return 0f
+        val normalized = buildString(raw.length) {
+            for (ch in raw) {
+                when (ch) {
+                    '\u3000', '\u00A0' -> append(' ')
+                    ',', '，', '。', '．' -> append('.')
+                    '－', '−' -> append('-')
+                    in '\uFF01'..'\uFF5E' -> append((ch.code - 0xFEE0).toChar())
+                    else -> append(ch)
+                }
+            }
+        }.trim()
+
+        val match = overtimeRegex.matchEntire(normalized) ?: return 0f
+        val parsed = match.groupValues[1].toFloatOrNull() ?: return 0f
+        return if (!parsed.isFinite() || parsed <= 0f) 0f else parsed
     }
 }

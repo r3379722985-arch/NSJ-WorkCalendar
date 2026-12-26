@@ -1225,7 +1225,7 @@ class MainActivity : AppCompatActivity() {
             onPrimary = { sheet ->
                 val chosenType = dayTypes[selectedDayTypeIndex]
                 val chosenLeave = leaveTypes[selectedLeaveTypeIndex]
-                val ot = db.etOvertimeHours.text?.toString()?.trim()?.toFloatOrNull() ?: 0f
+                val ot = WorkLifeAnalytics.parseOvertimeHours(db.etOvertimeHours.text?.toString())
                 val note = db.etDayNote.text?.toString()?.trim().orEmpty()
                 repo.updateSingleDay(date, chosenType, note, chosenLeave, ot)
                 scheduleAlarmsAndWidgetsAsync()
