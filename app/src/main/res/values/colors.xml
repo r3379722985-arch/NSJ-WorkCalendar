@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Atmospheric Ambient Canvas (Light) -->
+    <color name="bg_canvas">#F2F5FA</color>
+    <color name="ambient_glow_left">#DCE8FF</color>
+    <color name="ambient_glow_right">#DCF5EC</color>
+    <color name="bg_card">#DDFDFEFF</color>
+    <color name="bg_surface_subtle">#EBF0F7</color>
+    <color name="card_stroke">#E2E8F2</color>
+    <color name="divider">#E8EDF5</color>
+    <color name="dialog_surface_bg">#FAFCFF</color>
+    <color name="sheet_surface_bg">#F3F6FC</color>
+    <color name="sheet_handle">#CBD5E1</color>
+    <color name="tile_surface_bg">#EEF3FA</color>
+    <color name="tile_stroke">#DDE5F2</color>
+    <color name="tile_primary_stroke">#BDD0FA</color>
+    <color name="tile_emerald_stroke">#A7EBD0</color>
+    <color name="tile_amber_stroke">#FCD98A</color>
+    <color name="segment_track_bg">#E6ECF6</color>
+    <color name="segment_active_bg">#FFFFFF</color>
+    <color name="segment_active_text">#2346C4</color>
+
+    <!-- Single Calm Primary Accent (Ink Blue) + Restrained Semantics -->
+    <color name="brand_primary">#2346C4</color>
+    <color name="brand_primary_dark">#1A3599</color>
+    <color name="brand_primary_grad_start">#2F5AE8</color>
+    <color name="brand_primary_grad_end">#1E3FB3</color>
+    <color name="brand_primary_soft">#E8EEFD</color>
+    <color name="brand_emerald">#059669</color>
+    <color name="brand_emerald_dark">#047857</color>
+    <color name="brand_emerald_soft">#E6F9F1</color>
+    <color name="brand_amber">#D97706</color>
+    <color name="brand_amber_soft">#FEF3C7</color>
+    <color name="brand_rose">#DC2626</color>
+    <color name="brand_rose_soft">#FEECEB</color>
+
+    <!-- Text Hierarchy -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="text_on_brand">#FFFFFF</color>
+
+    <!-- Day Badges (Minimalist Corner Pills - Light) -->
+    <color name="day_work_bg">#00FFFFFF</color>
+    <color name="day_statutory_bg">#FEECEB</color>
+    <color name="day_statutory_text">#DC2626</color>
+    <color name="day_rest_bg">#E6F9F1</color>
+    <color name="day_rest_text">#059669</color>
+    <color name="day_comp_bg">#FEF3C7</color>
+    <color name="day_comp_text">#D97706</color>
+    <color name="day_paid_bg">#EFE9FE</color>
+    <color name="day_paid_text">#6D28D9</color>
+    <color name="day_today_bg">#2346C4</color>
+    <color name="day_today_text">#FFFFFF</color>
+    <color name="day_selected_bg">#182346C4</color>
+    <color name="day_selected_stroke">#2346C4</color>
+
+    <!-- True Liquid Glass Tokens (Light) -->
+    <color name="glass_hero_bg">#CCFFFFFF</color>
+    <color name="glass_hero_stroke">#99FFFFFF</color>
+    <color name="glass_nav_bg">#FFFFFFFF</color>
+    <color name="glass_nav_stroke">#B8FFFFFF</color>
+    <color name="glass_widget_bg">#D9FFFFFF</color>
+    <color name="glass_widget_bg_end">#EFF5FAFF</color>
+    <color name="glass_widget_stroke">#CCFFFFFF</color>
+    <color name="widget_inner_bg">#CCF1F5FB</color>
+    <color name="glass_card_bg">#D9FFFFFF</color>
+    <color name="glass_card_stroke">#99FFFFFF</color>
+    <color name="widget_bg">#D9FFFFFF</color>
+    <color name="widget_stroke">#B8FFFFFF</color>
+
+    <!-- Alarm Fullscreen -->
+    <color name="alarm_bg_start">#0B0F19</color>
+    <color name="alarm_bg_end">#182B5E</color>
+    <color name="guard_alarm_bg_end">#0D3B2E</color>
+
+    <!-- 小组件专用高对比语义色（浅色模式） -->
+    <color name="widget_bg_base">#FFFFFF</color>
+    <color name="widget_border_color">#D8E0EB</color>
+    <color name="widget_text_primary">#111827</color>
+    <color name="widget_text_secondary">#4B5563</color>
+    <color name="widget_text_muted">#6B7280</color>
+    <color name="widget_text_statutory">#C81E3B</color>
+    <color name="widget_text_rest">#047857</color>
+    <color name="widget_text_comp">#B45309</color>
+    <color name="widget_text_paid">#6D28D9</color>
+    <color name="widget_text_today">#FFFFFF</color>
+    <color name="widget_text_brand">#1E40AF</color>
+</resources>

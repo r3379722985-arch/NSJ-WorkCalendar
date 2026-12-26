@@ -1,0 +1,818 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="@drawable/bg_ambient_canvas">
+
+<FrameLayout android:layout_height="match_parent" android:layout_width="match_parent">
+
+    <!-- ================= TAB 1: 日历（编辑感顶栏 + Bento 仪表盘 + 旗舰月历） ================= -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/tabCalendar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="112dp">
+
+        <LinearLayout android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical">
+
+            <!-- 顶部编辑感大标题栏 + 圆形玻璃快捷按钮 -->
+            <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal" android:paddingBottom="12dp" android:paddingHorizontal="2dp">
+
+                <LinearLayout android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical">
+
+                    <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvHeroTitle" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="2026年12月 ▾" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold"/>
+
+                    <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvYearSummaryBadge" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_width="wrap_content" android:text="工246 · 休119 · 年假余 5/5" android:textColor="@color/text_secondary" android:textSize="11.5sp"/>
+                </LinearLayout>
+
+                <TextView android:background="@drawable/bg_circle_glass_btn" android:gravity="center" android:id="@+id/btnJumpToday" android:layout_height="38dp" android:layout_marginEnd="6dp" android:layout_width="38dp" android:text="今" android:textColor="@color/brand_primary" android:textSize="13sp" android:textStyle="bold"/>
+
+                <TextView android:background="@drawable/bg_circle_glass_btn" android:gravity="center" android:id="@+id/btnMonthStats" android:layout_height="38dp" android:layout_marginEnd="6dp" android:layout_width="42dp" android:text="统计" android:textColor="@color/text_primary" android:textSize="11.5sp" android:textStyle="bold"/>
+
+                <TextView android:background="@drawable/bg_circle_glass_btn" android:gravity="center" android:id="@+id/btnBatchMark" android:layout_height="38dp" android:layout_width="42dp" android:text="批量" android:textColor="@color/text_primary" android:textSize="11.5sp" android:textStyle="bold"/>
+            </LinearLayout>
+
+            <!-- Bento 双栏液态玻璃仪表盘 -->
+            <LinearLayout android:baselineAligned="false" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+                <!-- 左侧主卡：大号日期 + 班休胶囊 + 下班进度条 + 发薪日 -->
+                <LinearLayout android:background="@drawable/bg_hero_glass" android:layout_height="match_parent" android:layout_marginEnd="8dp" android:layout_weight="1.32" android:layout_width="0dp" android:orientation="vertical" android:padding="15dp">
+
+                    <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvBentoTodayNum" android:includeFontPadding="false" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="23" android:textColor="@color/text_primary" android:textSize="36sp" android:textStyle="bold"/>
+
+                        <LinearLayout android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical">
+
+                            <TextView android:background="@drawable/bg_pill_primary" android:id="@+id/tvBentoTodayBadge" android:layout_height="wrap_content" android:layout_width="wrap_content" android:paddingHorizontal="7dp" android:paddingVertical="2dp" android:text="工作日" android:textColor="@color/brand_primary" android:textSize="10.5sp" android:textStyle="bold"/>
+
+                            <TextView android:ellipsize="end" android:fontFeatureSettings="tnum" android:id="@+id/tvHeroSubStats" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:layout_width="wrap_content" android:maxLines="1" android:text="下个闹钟 07:00" android:textColor="@color/text_muted" android:textSize="10.5sp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView android:ellipsize="end" android:fontFeatureSettings="tnum" android:id="@+id/tvHeroCountdown" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:maxLines="1" android:text="距休息还有 3 天" android:textColor="@color/text_primary" android:textSize="13.5sp" android:textStyle="bold"/>
+
+                    <!-- 今日在岗进度条（上班时段显示） -->
+                    <LinearLayout android:id="@+id/llWorkProgressSection" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_width="match_parent" android:orientation="vertical">
+
+                        <ProgressBar android:id="@+id/pbWorkProgress" android:layout_height="5dp" android:layout_width="match_parent" android:max="100" android:progress="60" android:progressDrawable="@drawable/bg_work_progress" style="?android:attr/progressBarStyleHorizontal"/>
+
+                        <TextView android:ellipsize="end" android:fontFeatureSettings="tnum" android:id="@+id/tvOffWorkCountdown" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_width="match_parent" android:maxLines="1" android:text="距下班还剩 2 小时 15 分" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                    </LinearLayout>
+
+                    <TextView android:background="@drawable/bg_tile_compact" android:ellipsize="end" android:fontFeatureSettings="tnum" android:id="@+id/tvPaydayBadge" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_width="wrap_content" android:maxLines="1" android:paddingHorizontal="8dp" android:paddingVertical="3dp" android:text="距发薪日还有 12 天" android:textColor="@color/text_secondary" android:textSize="10.5sp"/>
+                </LinearLayout>
+
+                <!-- 右侧双格叠放：上班 / 下班液态玻璃小卡 -->
+                <LinearLayout android:id="@+id/llHeroPunchLink" android:layout_height="match_parent" android:layout_weight="0.92" android:layout_width="0dp" android:orientation="vertical">
+
+                    <LinearLayout android:background="@drawable/bg_bento_mini_glass" android:gravity="center_vertical" android:layout_height="0dp" android:layout_marginBottom="8dp" android:layout_weight="1" android:layout_width="match_parent" android:orientation="vertical" android:paddingHorizontal="13dp" android:paddingVertical="10dp">
+
+                        <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+                            <View android:background="@drawable/dot_muted" android:id="@+id/dotHeroMorning" android:layout_height="7dp" android:layout_width="7dp"/>
+
+                            <TextView android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_width="wrap_content" android:text="上班打卡" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                        </LinearLayout>
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvHeroMorningTime" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:text="未检测" android:textColor="@color/text_primary" android:textSize="17sp" android:textStyle="bold"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:background="@drawable/bg_bento_mini_glass" android:gravity="center_vertical" android:layout_height="0dp" android:layout_weight="1" android:layout_width="match_parent" android:orientation="vertical" android:paddingHorizontal="13dp" android:paddingVertical="10dp">
+
+                        <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+                            <View android:background="@drawable/dot_muted" android:id="@+id/dotHeroEvening" android:layout_height="7dp" android:layout_width="7dp"/>
+
+                            <TextView android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_width="wrap_content" android:text="下班打卡" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                        </LinearLayout>
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvHeroEveningTime" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:text="未检测" android:textColor="@color/text_primary" android:textSize="17sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 旗舰月历主卡 -->
+            <LinearLayout android:background="@drawable/bg_card_surface" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_width="match_parent" android:orientation="vertical" android:padding="14dp">
+
+                <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <ImageView android:background="@drawable/bg_tile_compact" android:contentDescription="上个月" android:id="@+id/btnPrevMonth" android:layout_height="36dp" android:layout_width="36dp" android:padding="8dp" android:src="@drawable/ic_chevron_left"/>
+
+                    <TextView android:fontFeatureSettings="tnum" android:gravity="center" android:id="@+id/tvMonthWorkBadge" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="本月工作 23/31 天" android:textColor="@color/text_secondary" android:textSize="12.5sp" android:textStyle="bold"/>
+
+                    <TextView android:background="@drawable/bg_tile_compact" android:gravity="center" android:id="@+id/btnYearOverview" android:layout_height="30dp" android:layout_marginEnd="6dp" android:layout_width="wrap_content" android:paddingHorizontal="9dp" android:text="全年" android:textColor="@color/text_primary" android:textSize="11sp" android:textStyle="bold"/>
+
+                    <TextView android:background="@drawable/bg_tile_compact_primary" android:gravity="center" android:id="@+id/btnWidgetStyle" android:layout_height="30dp" android:layout_marginEnd="6dp" android:layout_width="wrap_content" android:paddingHorizontal="9dp" android:text="小组件" android:textColor="@color/brand_primary" android:textSize="11sp" android:textStyle="bold"/>
+
+                    <ImageView android:background="@drawable/bg_tile_compact" android:contentDescription="下个月" android:id="@+id/btnNextMonth" android:layout_height="36dp" android:layout_width="36dp" android:padding="8dp" android:src="@drawable/ic_chevron_right"/>
+                </LinearLayout>
+
+                <!-- 星期标题 -->
+                <LinearLayout android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <TextView android:gravity="center" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="日" android:textColor="@color/brand_rose" android:textSize="11.5sp" android:textStyle="bold"/>
+
+                    <TextView android:gravity="center" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="一" android:textColor="@color/text_muted" android:textSize="11.5sp" android:textStyle="bold"/>
+
+                    <TextView android:gravity="center" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="二" android:textColor="@color/text_muted" android:textSize="11.5sp" android:textStyle="bold"/>
+
+                    <TextView android:gravity="center" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="三" android:textColor="@color/text_muted" android:textSize="11.5sp" android:textStyle="bold"/>
+
+                    <TextView android:gravity="center" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="四" android:textColor="@color/text_muted" android:textSize="11.5sp" android:textStyle="bold"/>
+
+                    <TextView android:gravity="center" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="五" android:textColor="@color/text_muted" android:textSize="11.5sp" android:textStyle="bold"/>
+
+                    <TextView android:gravity="center" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="六" android:textColor="@color/brand_emerald" android:textSize="11.5sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCalendarGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+            </LinearLayout>
+
+            <!-- 选中日期详情玻璃卡 -->
+            <LinearLayout android:background="@drawable/bg_card_surface" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_width="match_parent" android:orientation="vertical" android:padding="16dp">
+
+                <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <LinearLayout android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical">
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvSelectedDateTitle" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="2026年12月23日 星期三" android:textColor="@color/text_primary" android:textSize="15.5sp" android:textStyle="bold"/>
+
+                        <TextView android:id="@+id/tvSelectedDateLunar" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_width="wrap_content" android:text="农历冬月十四" android:textColor="@color/text_muted" android:textSize="12sp"/>
+                    </LinearLayout>
+
+                    <TextView android:background="@drawable/bg_pill_primary" android:id="@+id/tvSelectedDateStatus" android:layout_height="wrap_content" android:layout_width="wrap_content" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="工作日" android:textColor="@color/brand_primary" android:textSize="11.5sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <TextView android:id="@+id/tvSelectedDateNote" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_width="match_parent" android:text="正常出勤日" android:textColor="@color/text_secondary" android:textSize="13sp"/>
+
+                <!-- 单日快捷切换班/休操作栏 -->
+                <LinearLayout android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <TextView android:background="@drawable/bg_tile_compact_primary" android:gravity="center" android:id="@+id/btnQuickSetWorkday" android:layout_height="36dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:layout_width="0dp" android:text="设为工作日" android:textColor="@color/brand_primary" android:textSize="12sp" android:textStyle="bold"/>
+
+                    <TextView android:background="@drawable/bg_tile_compact_emerald" android:gravity="center" android:id="@+id/btnQuickSetRest" android:layout_height="36dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:layout_width="0dp" android:text="设为放假" android:textColor="@color/day_rest_text" android:textSize="12sp" android:textStyle="bold"/>
+
+                    <TextView android:background="@drawable/bg_tile_compact" android:gravity="center" android:id="@+id/btnQuickMoreDayEdit" android:layout_height="36dp" android:layout_weight="1" android:layout_width="0dp" android:text="更多班/休" android:textColor="@color/text_primary" android:textSize="12sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <View android:background="@color/divider" android:layout_height="0.6dp" android:layout_marginVertical="10dp" android:layout_width="match_parent"/>
+
+                <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvSelectedDatePunch" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="当日打卡：上班 --:--  ·  下班 --:--" android:textColor="@color/text_secondary" android:textSize="12.5sp"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEditSelectedPunch"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="8dp"
+                        android:text="补记"
+                        android:textSize="12.5sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEditSelectedDay"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="12dp"
+                        android:text="编辑"
+                        android:textSize="12.5sp"
+                        app:cornerRadius="10dp" />
+                </LinearLayout>
+
+                <View android:background="@color/divider" android:layout_height="0.6dp" android:layout_marginVertical="10dp" android:layout_width="match_parent"/>
+
+                <!-- 选中日期与待办联动摘要区 -->
+                <LinearLayout android:gravity="center_vertical" android:id="@+id/llSelectedDateTodo" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <TextView android:ellipsize="end" android:fontFeatureSettings="tnum" android:id="@+id/tvSelectedDateTodo" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:maxLines="2" android:text="当日待办：暂无待办" android:textColor="@color/text_secondary" android:textSize="12.5sp"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSelectedDateAddTodo"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="8dp"
+                        android:text="+ 记待办"
+                        android:textSize="12.5sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSelectedDateViewTodo"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="10dp"
+                        android:text="待办页"
+                        android:textSize="12.5sp"
+                        app:cornerRadius="10dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ================= TAB 2: 闹钟 ================= -->
+    <LinearLayout android:id="@+id/tabAlarm" android:layout_height="match_parent" android:layout_width="match_parent" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="16dp" android:visibility="gone">
+
+        <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:paddingHorizontal="2dp" android:text="工作日闹钟" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold"/>
+
+        <LinearLayout android:background="@drawable/bg_hero_glass" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_width="match_parent" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvAlarmBannerSummary" android:layout_height="wrap_content" android:layout_width="match_parent" android:text="下次响铃：明天 07:00" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold"/>
+
+            <TextView android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_width="match_parent" android:text="自动识别法定节假日、调休补班与全天请假，休假不打扰。" android:textColor="@color/text_secondary" android:textSize="12.5sp"/>
+        </LinearLayout>
+
+        <LinearLayout android:background="@drawable/bg_card_surface" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/llAlarmGuardHint" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:orientation="horizontal" android:paddingHorizontal="14dp" android:paddingVertical="11dp">
+
+            <TextView android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="日常起床/工作闹钟在此管理；上下班打卡提醒请前往「打卡」页设置" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+
+            <TextView android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:text="去设置 ›" android:textColor="@color/brand_primary" android:textSize="12sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout android:background="@drawable/bg_card_surface" android:gravity="center_vertical" android:id="@+id/cardPermissionWarning" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:orientation="horizontal" android:padding="14dp" android:visibility="gone">
+
+            <TextView android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="请开启精确闹钟与锁屏提醒，防止系统延迟响铃" android:textColor="@color/brand_amber" android:textSize="12.5sp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGrantAlarmPerm"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:minWidth="0dp"
+                android:text="去开启"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAlarmList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="120dp" />
+    </LinearLayout>
+
+    <!-- ================= TAB 3: 打卡守护（状态主卡 + 横向时间轴 + 一体化分组列表） ================= -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/tabGuard"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="112dp"
+        android:visibility="gone">
+
+        <LinearLayout android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical">
+
+            <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:paddingBottom="12dp" android:paddingHorizontal="2dp" android:text="打卡守护" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold"/>
+
+            <!-- 标志性守护状态主卡 + 横向双节点打卡时间轴 -->
+            <LinearLayout android:background="@drawable/bg_hero_glass" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical" android:padding="18dp">
+
+                <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <TextView android:ellipsize="end" android:id="@+id/tvGuardHeroTitle" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:layout_weight="1" android:layout_width="0dp" android:maxLines="1" android:text="守护运行中" android:textColor="@color/text_primary" android:textSize="17sp" android:textStyle="bold"/>
+
+                    <TextView android:background="@drawable/bg_pill_primary" android:id="@+id/tvGuardCalendarStatus" android:layout_height="wrap_content" android:layout_width="wrap_content" android:maxLines="1" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="工作日 · 守护中" android:textColor="@color/brand_primary" android:textSize="11sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <!-- 加班推后状态提示条（生效时显示，点击可单独取消） -->
+                <TextView android:background="@drawable/bg_tile_amber" android:clickable="true" android:focusable="true" android:id="@+id/tvOvertimeDeferBanner" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:text="已推后下班提醒至 18:40（点此取消推后）" android:textColor="@color/brand_amber" android:textSize="12sp" android:textStyle="bold" android:visibility="gone"/>
+
+                <!-- 内嵌时间轴仪表槽（同心圆角 14dp） -->
+                <LinearLayout android:background="@drawable/bg_segment_track" android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:layout_width="match_parent" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="14dp">
+
+                    <!-- 左节点：上班 -->
+                    <LinearLayout android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:id="@+id/llTimelineMorning" android:layout_height="wrap_content" android:layout_width="wrap_content" android:orientation="vertical" android:paddingHorizontal="4dp">
+
+                        <View android:background="@drawable/dot_muted" android:id="@+id/vTimelineMorningDot" android:layout_height="12dp" android:layout_width="12dp"/>
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvTimelineStartLabel" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_width="wrap_content" android:text="上班 08:00" android:textColor="@color/text_muted" android:textSize="11sp"/>
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvMorningStatus" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_width="wrap_content" android:text="未检测" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold"/>
+                    </LinearLayout>
+
+                    <!-- 中央连接线 -->
+                    <View android:background="@color/divider" android:id="@+id/vTimelineBar" android:layout_gravity="top" android:layout_height="2.5dp" android:layout_marginHorizontal="10dp" android:layout_marginTop="5dp" android:layout_weight="1" android:layout_width="0dp"/>
+
+                    <!-- 右节点：下班 -->
+                    <LinearLayout android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:id="@+id/llTimelineEvening" android:layout_height="wrap_content" android:layout_width="wrap_content" android:orientation="vertical" android:paddingHorizontal="4dp">
+
+                        <View android:background="@drawable/dot_muted" android:id="@+id/vTimelineEveningDot" android:layout_height="12dp" android:layout_width="12dp"/>
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvTimelineEndLabel" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_width="wrap_content" android:text="下班 16:30" android:textColor="@color/text_muted" android:textSize="11sp"/>
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvEveningStatus" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_width="wrap_content" android:text="未检测" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 统一 14dp 同心圆角 2×2 Bento 操作区 -->
+                <LinearLayout android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <LinearLayout android:background="@drawable/bg_tile_primary" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnOvertime" android:layout_height="56dp" android:layout_marginEnd="5dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical" android:paddingHorizontal="10dp">
+
+                        <TextView android:id="@+id/tvOvertimeTitle" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="今天加班" android:textColor="@color/brand_primary" android:textSize="14sp" android:textStyle="bold"/>
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvOvertimeSub" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_width="wrap_content" android:text="推后下班提醒" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:background="@drawable/bg_tile_surface" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnMissing" android:layout_height="56dp" android:layout_marginStart="5dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical" android:paddingHorizontal="10dp">
+
+                        <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="本月漏打卡" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold"/>
+
+                        <TextView android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_width="wrap_content" android:text="核对缺卡记录" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <TextView android:background="@drawable/bg_tile_surface" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnManualMarkDone" android:layout_height="42dp" android:layout_marginEnd="5dp" android:layout_weight="1" android:layout_width="0dp" android:text="手动标记打卡" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold"/>
+
+                    <TextView android:background="@drawable/bg_tile_surface" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnResetToday" android:layout_height="42dp" android:layout_marginStart="5dp" android:layout_weight="1" android:layout_width="0dp" android:text="重置今日状态" android:textColor="@color/text_secondary" android:textSize="13sp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- iOS / HyperOS 分段控件：检测模式 -->
+            <TextView android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:layout_marginStart="6dp" android:layout_marginTop="16dp" android:layout_width="wrap_content" android:text="检测模式" android:textColor="@color/text_secondary" android:textSize="12.5sp" android:textStyle="bold"/>
+
+            <LinearLayout android:background="@drawable/bg_card_surface" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical" android:padding="12dp">
+
+                <LinearLayout android:background="@drawable/bg_segment_track" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal" android:padding="4dp">
+
+                    <TextView android:background="@drawable/bg_segment_active" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnModeUsageStats" android:layout_height="36dp" android:layout_weight="1" android:layout_width="0dp" android:text="使用情况自动检测" android:textColor="@color/segment_active_text" android:textSize="12.5sp" android:textStyle="bold"/>
+
+                    <TextView android:background="@android:color/transparent" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnModeAccessibility" android:layout_height="36dp" android:layout_weight="1" android:layout_width="0dp" android:text="无障碍精准读取" android:textColor="@color/text_secondary" android:textSize="12.5sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <TextView android:id="@+id/tvModeDesc" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:lineSpacingExtra="2dp" android:text="主模式：在检测时段内打开 i人事 满 3 秒即自动标记已打卡，免无障碍、省电稳定。" android:textColor="@color/text_secondary" android:textSize="11.5sp"/>
+            </LinearLayout>
+
+            <!-- iOS/HyperOS 一体化圆角分组列表：必要权限（全员附用途说明） -->
+            <TextView android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:layout_marginStart="6dp" android:layout_marginTop="16dp" android:layout_width="wrap_content" android:text="守护权限" android:textColor="@color/text_secondary" android:textSize="12.5sp" android:textStyle="bold"/>
+
+            <LinearLayout android:background="@drawable/bg_card_surface" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical">
+
+                <LinearLayout android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnAccessibility" android:layout_height="wrap_content" android:layout_width="match_parent" android:minHeight="56dp" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="10dp">
+
+                    <ImageView android:contentDescription="@null" android:id="@+id/ivPermAccessibility" android:layout_height="18dp" android:layout_width="18dp" android:src="@drawable/ic_warning_circle"/>
+
+                    <LinearLayout android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical">
+
+                        <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="无障碍服务" android:textColor="@color/text_primary" android:textSize="14sp"/>
+
+                        <TextView android:layout_height="wrap_content" android:layout_marginTop="1dp" android:layout_width="wrap_content" android:text="只读取 i人事打卡页面，绝不联网、绝不自动打卡" android:textColor="@color/text_muted" android:textSize="11sp"/>
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/tvPermAccessibilityState" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:text="去开启" android:textColor="@color/brand_primary" android:textSize="12.5sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <View android:background="@color/divider" android:id="@+id/divPermAccessibility" android:layout_height="0.5dp" android:layout_marginStart="44dp" android:layout_width="match_parent"/>
+
+                <LinearLayout android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnOverlay" android:layout_height="wrap_content" android:layout_width="match_parent" android:minHeight="56dp" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="10dp">
+
+                    <ImageView android:contentDescription="@null" android:id="@+id/ivPermOverlay" android:layout_height="18dp" android:layout_width="18dp" android:src="@drawable/ic_warning_circle"/>
+
+                    <LinearLayout android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical">
+
+                        <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="悬浮窗 / 后台弹出" android:textColor="@color/text_primary" android:textSize="14sp"/>
+
+                        <TextView android:layout_height="wrap_content" android:layout_marginTop="1dp" android:layout_width="wrap_content" android:text="用于解锁时自动拉起 i人事核验" android:textColor="@color/text_muted" android:textSize="11sp"/>
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/tvPermOverlayState" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:text="去开启" android:textColor="@color/brand_primary" android:textSize="12.5sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <View android:background="@color/divider" android:id="@+id/divPermOverlay" android:layout_height="0.5dp" android:layout_marginStart="44dp" android:layout_width="match_parent"/>
+
+                <LinearLayout android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnUsageStats" android:layout_height="wrap_content" android:layout_width="match_parent" android:minHeight="56dp" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="10dp" android:visibility="gone">
+
+                    <ImageView android:contentDescription="@null" android:id="@+id/ivPermUsageStats" android:layout_height="18dp" android:layout_width="18dp" android:src="@drawable/ic_warning_circle"/>
+
+                    <LinearLayout android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical">
+
+                        <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="使用情况访问" android:textColor="@color/text_primary" android:textSize="14sp"/>
+
+                        <TextView android:layout_height="wrap_content" android:layout_marginTop="1dp" android:layout_width="wrap_content" android:text="检测时段内打开 i人事 自动标记已打卡（主模式必开）" android:textColor="@color/text_muted" android:textSize="11sp"/>
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/tvPermUsageStatsState" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:text="去开启" android:textColor="@color/brand_primary" android:textSize="12.5sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <View android:background="@color/divider" android:id="@+id/divPermUsageStats" android:layout_height="0.5dp" android:layout_marginStart="44dp" android:layout_width="match_parent" android:visibility="gone"/>
+
+                <LinearLayout android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnBattery" android:layout_height="wrap_content" android:layout_width="match_parent" android:minHeight="56dp" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="10dp">
+
+                    <ImageView android:contentDescription="@null" android:id="@+id/ivPermBattery" android:layout_height="18dp" android:layout_width="18dp" android:src="@drawable/ic_warning_circle"/>
+
+                    <LinearLayout android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical">
+
+                        <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="忽略电池优化" android:textColor="@color/text_primary" android:textSize="14sp"/>
+
+                        <TextView android:layout_height="wrap_content" android:layout_marginTop="1dp" android:layout_width="wrap_content" android:text="防止息屏后系统杀后台导致漏提醒" android:textColor="@color/text_muted" android:textSize="11sp"/>
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/tvPermBatteryState" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:text="去开启" android:textColor="@color/brand_primary" android:textSize="12.5sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <View android:background="@color/divider" android:layout_height="0.5dp" android:layout_marginStart="44dp" android:layout_width="match_parent"/>
+
+                <LinearLayout android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnExactAlarm" android:layout_height="wrap_content" android:layout_width="match_parent" android:minHeight="56dp" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="10dp">
+
+                    <ImageView android:contentDescription="@null" android:id="@+id/ivPermExact" android:layout_height="18dp" android:layout_width="18dp" android:src="@drawable/ic_warning_circle"/>
+
+                    <LinearLayout android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical">
+
+                        <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="精确闹钟与锁屏全屏" android:textColor="@color/text_primary" android:textSize="14sp"/>
+
+                        <TextView android:layout_height="wrap_content" android:layout_marginTop="1dp" android:layout_width="wrap_content" android:text="确保工作日闹钟与未打卡提醒准点响铃" android:textColor="@color/text_muted" android:textSize="11sp"/>
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/tvPermExactState" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:text="去开启" android:textColor="@color/brand_primary" android:textSize="12.5sp" android:textStyle="bold"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 一体化圆角分组列表：班次与提醒设置 -->
+            <TextView android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:layout_marginStart="6dp" android:layout_marginTop="16dp" android:layout_width="wrap_content" android:text="班次与提醒参数" android:textColor="@color/text_secondary" android:textSize="12.5sp" android:textStyle="bold"/>
+
+            <LinearLayout android:background="@drawable/bg_card_surface" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="10dp">
+
+                <LinearLayout android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnPickApp" android:layout_height="44dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <TextView android:ellipsize="end" android:id="@+id/tvTargetApp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:maxLines="1" android:text="目标软件：未选择" android:textColor="@color/text_primary" android:textSize="13.5sp"/>
+
+                    <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="更改" android:textColor="@color/brand_primary" android:textSize="12.5sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <View android:background="@color/divider" android:layout_height="0.5dp" android:layout_width="match_parent"/>
+
+                <LinearLayout android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <LinearLayout android:background="@drawable/bg_tile_surface" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnSetShiftStart" android:layout_height="52dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="horizontal" android:paddingHorizontal="12dp">
+
+                        <TextView android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="上班时间" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvShiftStart" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="08:00" android:textColor="@color/brand_primary" android:textSize="15sp" android:textStyle="bold"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:background="@drawable/bg_tile_surface" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnSetMorningAlarm" android:layout_height="52dp" android:layout_marginStart="6dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="horizontal" android:paddingHorizontal="12dp">
+
+                        <TextView android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="上班提醒" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvMorningAlarm" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="07:50" android:textColor="@color/brand_primary" android:textSize="15sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:layout_marginTop="8dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <LinearLayout android:background="@drawable/bg_tile_surface" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnSetShiftEnd" android:layout_height="52dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="horizontal" android:paddingHorizontal="12dp">
+
+                        <TextView android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="下班时间" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvShiftEnd" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="16:30" android:textColor="@color/brand_primary" android:textSize="15sp" android:textStyle="bold"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:background="@drawable/bg_tile_surface" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnSetEveningAlarm" android:layout_height="52dp" android:layout_marginStart="6dp" android:layout_weight="1" android:layout_width="0dp" android:orientation="horizontal" android:paddingHorizontal="12dp">
+
+                        <TextView android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="下班提醒" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvEveningAlarm" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="16:40" android:textColor="@color/brand_primary" android:textSize="15sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View android:background="@color/divider" android:layout_height="0.5dp" android:layout_width="match_parent"/>
+
+                <!-- 可调上下班检测时段 -->
+                <TextView android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:layout_marginTop="10dp" android:layout_width="wrap_content" android:text="打开 i人事 自动检测时段（可调整）" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
+
+                <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <TextView android:layout_height="wrap_content" android:layout_width="64dp" android:text="上班检测" android:textColor="@color/text_secondary" android:textSize="12.5sp"/>
+
+                    <LinearLayout android:background="@drawable/bg_tile_surface" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnMorningDetectStart" android:layout_height="44dp" android:layout_weight="1" android:layout_width="0dp">
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvMorningDetectStart" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="07:29" android:textColor="@color/brand_primary" android:textSize="14.5sp" android:textStyle="bold"/>
+                    </LinearLayout>
+
+                    <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:paddingHorizontal="8dp" android:text="至" android:textColor="@color/text_muted" android:textSize="12sp"/>
+
+                    <LinearLayout android:background="@drawable/bg_tile_surface" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnMorningDetectEnd" android:layout_height="44dp" android:layout_weight="1" android:layout_width="0dp">
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvMorningDetectEnd" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="07:58" android:textColor="@color/brand_primary" android:textSize="14.5sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:layout_marginTop="8dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <TextView android:layout_height="wrap_content" android:layout_width="64dp" android:text="下班检测" android:textColor="@color/text_secondary" android:textSize="12.5sp"/>
+
+                    <LinearLayout android:background="@drawable/bg_tile_surface" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnEveningDetectStart" android:layout_height="44dp" android:layout_weight="1" android:layout_width="0dp">
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvEveningDetectStart" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="16:29" android:textColor="@color/brand_primary" android:textSize="14.5sp" android:textStyle="bold"/>
+                    </LinearLayout>
+
+                    <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:paddingHorizontal="8dp" android:text="至" android:textColor="@color/text_muted" android:textSize="12sp"/>
+
+                    <LinearLayout android:background="@drawable/bg_tile_surface" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnEveningDetectEnd" android:layout_height="44dp" android:layout_weight="1" android:layout_width="0dp">
+
+                        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvEveningDetectEnd" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="16:40" android:textColor="@color/brand_primary" android:textSize="14.5sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View android:background="@color/divider" android:layout_height="0.5dp" android:layout_width="match_parent"/>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swEveningEnabled"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="开启下班防漏提醒"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13.5sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swUnlockAutoCheck"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="解锁自动拉起 i人事 核验"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13.5sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swWorkdaysOnly"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="仅工作日生效（自动跳过休假与请假）"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13.5sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swGuardFadeIn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="强力闹钟音量渐强（15 秒）"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13.5sp" />
+
+                <View android:background="@color/divider" android:layout_height="0.5dp" android:layout_marginVertical="4dp" android:layout_width="match_parent"/>
+
+                <LinearLayout android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnPickGuardRingtone" android:layout_height="44dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="强力闹钟铃声" android:textColor="@color/text_primary" android:textSize="13.5sp"/>
+
+                    <TextView android:ellipsize="end" android:gravity="end" android:id="@+id/tvGuardRingtone" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:layout_width="0dp" android:maxLines="1" android:text="系统默认闹钟铃声" android:textColor="@color/brand_primary" android:textSize="13sp" android:textStyle="bold"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 闹钟测试与识别日志卡 -->
+            <LinearLayout android:background="@drawable/bg_card_surface" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:layout_width="match_parent" android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="闹钟测试与识别日志" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold"/>
+
+                <TextView android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_width="match_parent" android:text="用于验证响铃震动与查看最近一次打卡识别结果，纯离线运行。" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTestAlarm"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="10dp"
+                    android:text="测试强力闹钟"
+                    android:textSize="13sp"
+                    app:cornerRadius="14dp" />
+
+                <TextView android:background="@drawable/bg_tile_surface" android:fontFeatureSettings="tnum" android:id="@+id/tvDebugLog" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:lineSpacingExtra="3dp" android:minHeight="48dp" android:padding="12dp" android:text="暂无识别记录" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ================= TAB 4: 导入与备份 ================= -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/tabImport"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="112dp"
+        android:visibility="gone">
+
+        <LinearLayout android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical">
+
+            <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:paddingBottom="12dp" android:paddingHorizontal="2dp" android:text="导入与备份" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold"/>
+
+            <!-- 离线文本日历导入卡 -->
+            <LinearLayout android:background="@drawable/bg_card_surface" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="公司日历离线导入" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold"/>
+
+                <TextView android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_width="match_parent" android:text="严格按公司日历规则解析（不参考全国补班），支持调休对（如 01/08→01/03）、单日补班（如 01/31 补班）、额外休息及法定节假日。" android:textColor="@color/text_secondary" android:textSize="12.5sp"/>
+
+                <LinearLayout android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:hint="年份">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etOfflineYear"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:text="2028" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="日历名称">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etOfflineTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text"
+                            android:text="NSJ 2028年工作日历" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="法定节假日（如 01/01, 01/25-01/28）">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOfflineStatutory"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textMultiLine"
+                        android:minLines="2" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="公司调休、补班与额外休息规则（每行一条）">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOfflineSwaps"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:inputType="textMultiLine"
+                        android:minLines="3" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFillExample"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="8dp"
+                        android:text="填入示例"
+                        android:textSize="13sp"
+                        app:cornerRadius="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOfflineParse"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:text="离线解析预览"
+                        android:textSize="13.5sp"
+                        app:cornerRadius="14dp" />
+                </LinearLayout>
+
+                <LinearLayout android:background="@drawable/bg_tile_surface" android:id="@+id/cardImportPreview" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:orientation="vertical" android:padding="12dp" android:visibility="gone">
+
+                    <TextView android:id="@+id/tvImportResult" android:layout_height="wrap_content" android:layout_width="match_parent" android:textColor="@color/text_primary" android:textSize="12.5sp"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnApplyParsedCalendar"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="8dp"
+                        android:text="确认应用到日历"
+                        android:textSize="13sp"
+                        app:cornerRadius="14dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 本地全量备份与 CSV 导出卡 -->
+            <LinearLayout android:background="@drawable/bg_card_surface" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_width="match_parent" android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="本地数据备份与导出" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold"/>
+
+                <TextView android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_width="match_parent" android:text="通过系统文件选择器纯离线导出/恢复，换机无忧，不经过任何服务器。" android:textColor="@color/text_secondary" android:textSize="12.5sp"/>
+
+                <LinearLayout android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnExportBackup"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="导出备份 JSON"
+                        android:textSize="13sp"
+                        app:cornerRadius="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnImportBackup"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="恢复备份 JSON"
+                        android:textSize="13sp"
+                        app:cornerRadius="14dp" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExportCsv"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:text="导出当前月考勤表（CSV / Excel）"
+                    android:textSize="13sp"
+                    app:cornerRadius="14dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ================= TAB 5: 待办与备忘（独立封装视图，顶部状态栏安全边距由 WindowInsets 动态注入） ================= -->
+    <FrameLayout android:clipToPadding="false" android:id="@+id/pageTodo" android:layout_height="match_parent" android:layout_width="match_parent" android:visibility="gone">
+
+        <include
+            android:id="@+id/todoTabContent"
+            layout="@layout/view_todo_tab" />
+    </FrameLayout>
+
+    <!-- 底部渐隐遮罩：防止滚动内容在悬浮底栏下方露字 -->
+    <View android:background="@drawable/bg_bottom_scrim" android:clickable="false" android:focusable="false" android:id="@+id/vBottomScrim" android:layout_gravity="bottom" android:layout_height="112dp" android:layout_width="match_parent"/>
+
+    <!-- 悬浮新建闹钟按钮（仅在闹钟页显示） -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddAlarm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="102dp"
+        android:contentDescription="添加闹钟"
+        android:visibility="gone"
+        app:backgroundTint="@color/brand_primary"
+        app:srcCompat="@drawable/ic_add"
+        app:tint="@color/text_on_brand" />
+
+    <!-- 悬浮胶囊玻璃底栏（5 项：日历 / 待办 / 闹钟 / 打卡 / 导入） -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="74dp"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_floating_dock"
+        android:elevation="10dp"
+        android:paddingHorizontal="8dp"
+        app:itemActiveIndicatorStyle="@style/Widget.NSJ.BottomNav.ActiveIndicator"
+        app:itemIconTint="@color/nav_item_color"
+        app:itemPaddingBottom="10dp"
+        app:itemPaddingTop="10dp"
+        app:itemTextColor="@color/nav_item_color"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
+</FrameLayout>
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

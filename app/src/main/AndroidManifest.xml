@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 严格纯离线：绝不声明 INTERNET 权限 -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SET_ALARM" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NSJWorkCalendarGuard"
+        tools:targetApi="34">
+
+        <!-- 主界面 -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- 1. 工作日历闹钟通道（与待办强提醒共用锁屏全屏响铃界面与服务） -->
+        <activity
+            android:name=".alarm.WorkAlarmRingActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.NSJWorkCalendarGuard.Alarm" />
+
+        <service
+            android:name=".alarm.WorkAlarmRingService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <receiver
+            android:name=".alarm.WorkAlarmReceiver"
+            android:exported="false" />
+
+        <!-- 2. i人事打卡守护通道（完全独立） -->
+        <activity
+            android:name=".guard.GuardAlarmActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.NSJWorkCalendarGuard.Alarm" />
+
+        <service
+            android:name=".guard.GuardAlarmService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <receiver
+            android:name=".guard.GuardAlarmReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".guard.MonitorService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Monitor screen unlock events to check iHR attendance punch status" />
+        </service>
+
+        <service
+            android:name=".guard.ClockAccessibilityService"
+            android:exported="false"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_config" />
+        </service>
+
+        <!-- 3. 备忘录/待办小组件一键勾选与应用内强提醒接收器（不新增常驻后台服务） -->
+        <receiver
+            android:name=".todo.TodoWidgetActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.nsj.workcalendar.guard.ACTION_WIDGET_TOGGLE_TODO" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".todo.TodoAlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.nsj.workcalendar.guard.TODO_ALARM_RING" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 系统事件广播（开机/时间变更/跨天/权限变化） -->
+        <receiver
+            android:name=".alarm.SystemEventReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 6 种桌面小组件 -->
+        <receiver
+            android:name=".widget.WidgetTodayBriefProvider"
+            android:exported="true"
+            android:label="@string/widget_today_brief_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today_brief_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WidgetTodayStatusProvider"
+            android:exported="true"
+            android:label="@string/widget_today_status_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today_status_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WidgetMiniMonthProvider"
+            android:exported="true"
+            android:label="@string/widget_mini_month_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_mini_month_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WidgetMonthStandardProvider"
+            android:exported="true"
+            android:label="@string/widget_month_standard_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.nsj.workcalendar.guard.ACTION_WIDGET_STD_PREV" />
+                <action android:name="com.nsj.workcalendar.guard.ACTION_WIDGET_STD_NEXT" />
+                <action android:name="com.nsj.workcalendar.guard.ACTION_WIDGET_STD_TODAY" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_month_standard_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WidgetMonthLargeProvider"
+            android:exported="true"
+            android:label="@string/widget_month_large_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.nsj.workcalendar.guard.ACTION_WIDGET_LRG_PREV" />
+                <action android:name="com.nsj.workcalendar.guard.ACTION_WIDGET_LRG_NEXT" />
+                <action android:name="com.nsj.workcalendar.guard.ACTION_WIDGET_LRG_TODAY" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_month_large_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WidgetWeekStripProvider"
+            android:exported="true"
+            android:label="@string/widget_week_strip_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_week_strip_info" />
+        </receiver>
+
+    </application>
+</manifest>

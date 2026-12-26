@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:background="@drawable/bg_card_surface" android:clickable="true" android:focusable="true" android:gravity="top" android:id="@+id/cardTodoRoot" android:layout_height="wrap_content" android:layout_marginBottom="9dp" android:layout_width="match_parent" android:orientation="horizontal" android:paddingHorizontal="12dp" android:paddingVertical="12dp" xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 一键勾选 -->
+    <ImageView android:contentDescription="完成切换" android:id="@+id/ivTodoCheck" android:layout_height="34dp" android:layout_marginEnd="6dp" android:layout_width="34dp" android:padding="5dp" android:src="@drawable/ic_todo_check_off"/>
+
+    <!-- 中间内容区 -->
+    <LinearLayout android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical">
+
+        <!-- 第一行：标题 + 置顶图标 -->
+        <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+            <TextView android:ellipsize="end" android:id="@+id/tvTodoTitle" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:maxLines="2" android:text="提交周报" android:textColor="@color/text_primary" android:textSize="14.5sp" android:textStyle="bold"/>
+
+            <ImageView android:contentDescription="置顶" android:id="@+id/ivTodoPin" android:layout_height="28dp" android:layout_marginStart="4dp" android:layout_width="28dp" android:padding="5dp" android:src="@drawable/ic_todo_pin"/>
+        </LinearLayout>
+
+        <!-- 第二行：正文预览 -->
+        <TextView android:ellipsize="end" android:id="@+id/tvTodoContent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:layout_width="match_parent" android:maxLines="2" android:textColor="@color/text_secondary" android:textSize="12.5sp" android:visibility="gone"/>
+
+        <!-- 第三行：色标胶囊 + 类型/模式胶囊 + 逾期红字 + 强提醒按钮 -->
+        <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+            <TextView android:background="@drawable/bg_todo_tag_pill" android:id="@+id/tvTodoTag" android:layout_height="wrap_content" android:layout_width="wrap_content" android:paddingHorizontal="8dp" android:paddingVertical="2dp" android:text="工作" android:textSize="10.5sp" android:textStyle="bold"/>
+
+            <TextView android:background="@drawable/bg_tile_compact" android:id="@+id/tvTodoTypeBadge" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:layout_width="wrap_content" android:paddingHorizontal="7dp" android:paddingVertical="2dp" android:text="便签" android:textColor="@color/text_secondary" android:textSize="10.5sp" android:visibility="gone"/>
+
+            <TextView android:background="@drawable/bg_todo_overdue_pill" android:fontFeatureSettings="tnum" android:id="@+id/tvTodoOverdue" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:layout_width="wrap_content" android:paddingHorizontal="7dp" android:paddingVertical="2dp" android:text="逾期 2 天" android:textColor="@color/brand_rose" android:textSize="10.5sp" android:textStyle="bold" android:visibility="gone"/>
+
+            <View android:layout_height="1dp" android:layout_weight="1" android:layout_width="0dp"/>
+
+            <LinearLayout android:background="@drawable/bg_tile_compact_primary" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:id="@+id/btnTodoAlarm" android:layout_height="26dp" android:layout_width="wrap_content" android:orientation="horizontal" android:paddingHorizontal="8dp" android:visibility="gone">
+
+                <ImageView android:contentDescription="系统闹钟" android:id="@+id/ivTodoAlarmIcon" android:layout_height="13dp" android:layout_width="13dp" android:src="@drawable/ic_todo_alarm"/>
+
+                <TextView android:id="@+id/tvTodoAlarmText" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:layout_width="wrap_content" android:text="系统闹钟" android:textColor="@color/brand_primary" android:textSize="10.5sp" android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 第四行：日期时间 + 循环规则 + 非工作日策略 -->
+        <TextView android:ellipsize="end" android:fontFeatureSettings="tnum" android:id="@+id/tvTodoMeta" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_width="match_parent" android:maxLines="1" android:text="2026-12-25 09:00 · 每月最后一个工作日" android:textColor="@color/text_muted" android:textSize="11.5sp"/>
+    </LinearLayout>
+</LinearLayout>

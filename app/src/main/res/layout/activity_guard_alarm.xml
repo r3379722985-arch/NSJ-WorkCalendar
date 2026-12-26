@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_alarm_guard"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <TextView
+        android:id="@+id/tvGuardAlarmBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_hero_badge"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="5dp"
+        android:text="未打卡强提醒"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvGuardAlarmTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="上班时间快到了！"
+        android:textColor="#FFFFFF"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvGuardAlarmSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="还未检测到今天的 i人事 打卡记录，请立刻打卡"
+        android:textColor="#D1FAE5"
+        android:textSize="15sp" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="52dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnOpenIhrNow"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="关闭闹钟并立即打开 i人事"
+        android:textColor="#064E3B"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:backgroundTint="#FFFFFF"
+        app:cornerRadius="16dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnMarkDoneClose"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
+        android:text="我已打卡（关闭本次提醒）"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        app:backgroundTint="#33FFFFFF"
+        app:cornerRadius="16dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSnooze5"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:text="5 分钟后再提醒我"
+        android:textColor="#E2E8F0"
+        android:textSize="14sp"
+        app:cornerRadius="16dp"
+        app:strokeColor="#55FFFFFF"
+        app:strokeWidth="1dp" />
+</LinearLayout>

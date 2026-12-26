@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_height="match_parent" android:layout_width="match_parent" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="14dp" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- 顶部标题栏 + 新建按钮 -->
+    <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal" android:paddingBottom="10dp" android:paddingHorizontal="2dp">
+
+        <LinearLayout android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical">
+
+            <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="待办与备忘" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold"/>
+
+            <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvTodoHeaderDate" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_width="wrap_content" android:text="2026年12月25日 · 工作日" android:textColor="@color/text_secondary" android:textSize="11.5sp"/>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddTodo"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="14dp"
+            android:text="+ 新建"
+            android:textColor="@color/text_on_brand"
+            android:textSize="12.5sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/brand_primary"
+            app:cornerRadius="19dp" />
+    </LinearLayout>
+
+    <!-- 概览玻璃卡 -->
+    <LinearLayout android:background="@drawable/bg_hero_glass" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical" android:paddingHorizontal="15dp" android:paddingVertical="12dp">
+
+        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvTodoSummaryTitle" android:layout_height="wrap_content" android:layout_width="match_parent" android:text="今日待办 0 项 · 逾期 0 项" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold"/>
+
+        <TextView android:fontFeatureSettings="tnum" android:id="@+id/tvTodoSummarySub" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:layout_width="match_parent" android:text="置顶便签 0 条 · 已归档 0 条 · 完成超 30 天自动归档" android:textColor="@color/text_secondary" android:textSize="11.5sp"/>
+    </LinearLayout>
+
+    <!-- 纯本地搜索框 -->
+    <LinearLayout android:background="@drawable/bg_card_surface" android:gravity="center_vertical" android:layout_height="42dp" android:layout_marginTop="10dp" android:layout_width="match_parent" android:orientation="horizontal" android:paddingHorizontal="12dp">
+
+        <EditText android:background="@android:color/transparent" android:hint="搜索标题、正文或标签（纯离线）" android:id="@+id/etTodoSearch" android:imeOptions="actionSearch" android:inputType="text" android:layout_height="match_parent" android:layout_weight="1" android:layout_width="0dp" android:maxLines="1" android:singleLine="true" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="13sp"/>
+
+        <TextView android:gravity="center" android:id="@+id/btnClearSearch" android:layout_height="28dp" android:layout_width="28dp" android:text="✕" android:textColor="@color/text_muted" android:textSize="13sp" android:visibility="gone"/>
+    </LinearLayout>
+
+    <!-- 四模式分段切换：全部 / 待办 / 便签 / 已归档 -->
+    <LinearLayout android:background="@drawable/bg_segment_track" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="match_parent" android:orientation="horizontal" android:padding="3dp">
+
+        <TextView android:background="@drawable/bg_segment_active" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnModeAll" android:layout_height="32dp" android:layout_weight="1" android:layout_width="0dp" android:text="全部" android:textColor="@color/segment_active_text" android:textSize="12sp" android:textStyle="bold"/>
+
+        <TextView android:background="@android:color/transparent" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnModeTodo" android:layout_height="32dp" android:layout_weight="1" android:layout_width="0dp" android:text="待办" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
+
+        <TextView android:background="@android:color/transparent" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnModeNote" android:layout_height="32dp" android:layout_weight="1" android:layout_width="0dp" android:text="便签" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
+
+        <TextView android:background="@android:color/transparent" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/btnModeArchived" android:layout_height="32dp" android:layout_weight="1" android:layout_width="0dp" android:text="已归档" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- 3 色标筛选条 -->
+    <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+        <TextView android:background="@drawable/bg_pill_primary" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/chipTagAll" android:layout_height="28dp" android:layout_marginEnd="6dp" android:layout_width="wrap_content" android:paddingHorizontal="12dp" android:text="全部标签" android:textColor="@color/brand_primary" android:textSize="11.5sp" android:textStyle="bold"/>
+
+        <TextView android:background="@drawable/bg_tile_compact" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/chipTagWork" android:layout_height="28dp" android:layout_marginEnd="6dp" android:layout_width="wrap_content" android:paddingHorizontal="12dp" android:text="● 工作" android:textColor="@color/text_secondary" android:textSize="11.5sp" android:textStyle="bold"/>
+
+        <TextView android:background="@drawable/bg_tile_compact" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/chipTagLife" android:layout_height="28dp" android:layout_marginEnd="6dp" android:layout_width="wrap_content" android:paddingHorizontal="12dp" android:text="● 生活" android:textColor="@color/text_secondary" android:textSize="11.5sp" android:textStyle="bold"/>
+
+        <TextView android:background="@drawable/bg_tile_compact" android:clickable="true" android:focusable="true" android:gravity="center" android:id="@+id/chipTagImportant" android:layout_height="28dp" android:layout_width="wrap_content" android:paddingHorizontal="12dp" android:text="● 重要" android:textColor="@color/text_secondary" android:textSize="11.5sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- 列表与空态 -->
+    <FrameLayout android:layout_height="0dp" android:layout_marginTop="10dp" android:layout_weight="1" android:layout_width="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTodoList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="116dp" />
+
+        <LinearLayout android:gravity="center" android:id="@+id/llTodoEmpty" android:layout_gravity="center" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical" android:paddingBottom="88dp" android:visibility="gone">
+
+            <TextView android:id="@+id/tvTodoEmptyTitle" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="暂无待办或便签" android:textColor="@color/text_secondary" android:textSize="15sp" android:textStyle="bold"/>
+
+            <TextView android:id="@+id/tvTodoEmptySub" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:text="点击右上角「+ 新建」添加工作日循环待办或置顶便签" android:textColor="@color/text_muted" android:textSize="12sp"/>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_alarm_work"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_hero_badge"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="5dp"
+        android:text="NSJ 工作日闹钟"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvWorkAlarmTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="07:00"
+        android:textColor="#FFFFFF"
+        android:textSize="68sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvWorkAlarmLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="工作日起床"
+        android:textColor="#E2E8F0"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvWorkAlarmDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="1月4日 · 工作日"
+        android:textColor="#BFDBFE"
+        android:textSize="14sp" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="56dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnWorkAlarmDismiss"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="关闭闹钟"
+        android:textColor="#0F172A"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:backgroundTint="#FFFFFF"
+        app:cornerRadius="16dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnWorkAlarmSnooze"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="14dp"
+        android:text="小睡 5 分钟"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        app:cornerRadius="16dp"
+        app:strokeColor="#66FFFFFF"
+        app:strokeWidth="1.5dp" />
+</LinearLayout>

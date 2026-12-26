@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NSJ工作历</string>
+    <string name="accessibility_service_label">NSJ工作历打卡检测</string>
+    <string name="accessibility_service_desc">可选高级模式：读取i人事“考勤打卡”页面记录，绝不执行自动打卡。</string>
+
+    <string name="shortcut_missing_punch_short">本月漏打卡</string>
+    <string name="shortcut_missing_punch_long">查看本月漏打卡记录</string>
+    <string name="shortcut_month_stats_short">月度统计</string>
+    <string name="shortcut_month_stats_long">查看本月考勤统计</string>
+    <string name="shortcut_quick_mark_short">标记打卡</string>
+    <string name="shortcut_quick_mark_long">快捷标记今日打卡</string>
+
+    <string name="widget_today_brief_label">今日简报 (2×1)</string>
+    <string name="widget_today_brief_desc">日期、班休标记与早晚打卡状态点</string>
+
+    <string name="widget_today_status_label">今日状态 (4×1)</string>
+    <string name="widget_today_status_desc">今日班休、下个闹钟、休息日倒计时与打卡状态</string>
+
+    <string name="widget_week_strip_label">本周班表 (4×1)</string>
+    <string name="widget_week_strip_desc">周一至周日7天排班条，高亮今日与班休标签</string>
+
+    <string name="widget_today_punch_label">今日与打卡 (4×2)</string>
+    <string name="widget_today_punch_desc">早晚打卡时间、下班/发薪倒计时与快捷核验</string>
+
+    <string name="widget_mini_month_label">迷你月历 (2×2)</string>
+    <string name="widget_mini_month_desc">紧凑型当月日历网格，高亮今日与假期</string>
+
+    <string name="widget_month_standard_label">标准月历 (4×3)</string>
+    <string name="widget_month_standard_desc">互动月历（支持缩放到3×3），切换月份查看班休与补班</string>
+
+    <string name="widget_month_large_label">大图月历 (4×4)</string>
+    <string name="widget_month_large_desc">宽敞月历网格、节假日标签与底部打卡倒计时栏</string>
+</resources>

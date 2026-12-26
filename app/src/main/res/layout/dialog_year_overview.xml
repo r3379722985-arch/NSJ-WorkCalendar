@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="14dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="6dp">
+
+    <TextView
+        android:id="@+id/tvYearOverviewSummary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:text="2027年 · 全年工作 249 天 · 休息 116 天（点击月份跳转）"
+        android:textColor="@color/text_secondary"
+        android:textSize="12.5sp" />
+
+    <!-- 精简颜色图例 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/bg_badge_stat" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="10dp" android:text="法定假" android:textColor="@color/day_statutory_text" android:textSize="11sp" />
+
+        <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/bg_badge_rest" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="10dp" android:text="休息" android:textColor="@color/day_rest_text" android:textSize="11sp" />
+
+        <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/bg_badge_comp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="10dp" android:text="补班" android:textColor="@color/day_comp_text" android:textSize="11sp" />
+
+        <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/bg_badge_paid" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="个人请假" android:textColor="@color/day_paid_text" android:textSize="11sp" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvYearOverview"
+        android:layout_width="match_parent"
+        android:layout_height="460dp"
+        android:overScrollMode="never" />
+</LinearLayout>

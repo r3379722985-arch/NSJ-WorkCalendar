@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Atmospheric Obsidian Aurora Canvas (Dark) -->
+    <color name="bg_canvas">#0B0E14</color>
+    <color name="ambient_glow_left">#162447</color>
+    <color name="ambient_glow_right">#0E2A2A</color>
+    <color name="bg_card">#BF161B26</color>
+    <color name="bg_surface_subtle">#1C2331</color>
+    <color name="card_stroke">#2A3346</color>
+    <color name="divider">#232B3B</color>
+    <color name="dialog_surface_bg">#161D2B</color>
+    <color name="sheet_surface_bg">#121824</color>
+    <color name="sheet_handle">#3C4860</color>
+    <color name="tile_surface_bg">#1D2536</color>
+    <color name="tile_stroke">#2E3950</color>
+    <color name="tile_primary_stroke">#3D5AA6</color>
+    <color name="tile_emerald_stroke">#1E5A46</color>
+    <color name="tile_amber_stroke">#664D1E</color>
+    <color name="segment_track_bg">#0F1420</color>
+    <color name="segment_active_bg">#283B6E</color>
+    <color name="segment_active_text">#E8F0FF</color>
+
+    <!-- Accent & Semantics (Dark) -->
+    <color name="brand_primary">#6B8EFF</color>
+    <color name="brand_primary_dark">#4D72F0</color>
+    <color name="brand_primary_grad_start">#5B82FF</color>
+    <color name="brand_primary_grad_end">#365CE0</color>
+    <color name="brand_primary_soft">#22356B</color>
+    <color name="brand_emerald">#34D399</color>
+    <color name="brand_emerald_dark">#10B981</color>
+    <color name="brand_emerald_soft">#133329</color>
+    <color name="brand_amber">#FBBF24</color>
+    <color name="brand_amber_soft">#332711</color>
+    <color name="brand_rose">#F87171</color>
+    <color name="brand_rose_soft">#3B191E</color>
+
+    <!-- Text Hierarchy (Dark) -->
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#64748B</color>
+    <color name="text_on_brand">#FFFFFF</color>
+
+    <!-- Day Badges (Dark) -->
+    <color name="day_work_bg">#00161B26</color>
+    <color name="day_statutory_bg">#3B191E</color>
+    <color name="day_statutory_text">#FCA5A5</color>
+    <color name="day_rest_bg">#133329</color>
+    <color name="day_rest_text">#6EE7B7</color>
+    <color name="day_comp_bg">#332711</color>
+    <color name="day_comp_text">#FCD34D</color>
+    <color name="day_paid_bg">#281E47</color>
+    <color name="day_paid_text">#C4B5FD</color>
+    <color name="day_today_bg">#4D72F0</color>
+    <color name="day_today_text">#FFFFFF</color>
+    <color name="day_selected_bg">#296B8EFF</color>
+    <color name="day_selected_stroke">#6B8EFF</color>
+
+    <!-- Smoked Liquid Glass Tokens (Dark) -->
+    <color name="glass_hero_bg">#B8181E2B</color>
+    <color name="glass_hero_stroke">#38FFFFFF</color>
+    <color name="glass_nav_bg">#FF161C28</color>
+    <color name="glass_nav_stroke">#36FFFFFF</color>
+    <color name="glass_widget_bg">#C4151B27</color>
+    <color name="glass_widget_bg_end">#D91C2436</color>
+    <color name="glass_widget_stroke">#33FFFFFF</color>
+    <color name="widget_inner_bg">#B31E2636</color>
+    <color name="glass_card_bg">#B8171D29</color>
+    <color name="glass_card_stroke">#2EFFFFFF</color>
+    <color name="widget_bg">#C4151B27</color>
+    <color name="widget_stroke">#33FFFFFF</color>
+
+    <!-- Alarm Fullscreen -->
+    <color name="alarm_bg_start">#090C14</color>
+    <color name="alarm_bg_end">#182B5E</color>
+    <color name="guard_alarm_bg_end">#0D3B2E</color>
+
+    <!-- 小组件专用高对比语义色（深色模式） -->
+    <color name="widget_bg_base">#141923</color>
+    <color name="widget_border_color">#303A4D</color>
+    <color name="widget_text_primary">#F3F6FB</color>
+    <color name="widget_text_secondary">#A6B1C2</color>
+    <color name="widget_text_muted">#8B96A8</color>
+    <color name="widget_text_statutory">#FF7B93</color>
+    <color name="widget_text_rest">#4ADE80</color>
+    <color name="widget_text_comp">#FBBF24</color>
+    <color name="widget_text_paid">#C4B5FD</color>
+    <color name="widget_text_today">#FFFFFF</color>
+    <color name="widget_text_brand">#93C5FD</color>
+</resources>

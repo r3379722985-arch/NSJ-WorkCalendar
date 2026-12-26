@@ -1,0 +1,2245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wl_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widgetBgFill"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_widget_fill" />
+
+    <ImageView
+        android:id="@+id/widgetBgBorder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_widget_border" />
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/wl_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2027年1月"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="14dp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/wl_stats"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="工22/31"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="10.5dp" />
+
+        <TextView
+            android:id="@+id/wl_prev"
+            android:layout_width="26dp"
+            android:layout_height="24dp"
+            android:background="@drawable/bg_pill_subtle"
+            android:gravity="center"
+            android:text="‹"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="15dp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/wl_today"
+            android:layout_width="26dp"
+            android:layout_height="24dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/bg_pill_primary"
+            android:gravity="center"
+            android:text="今"
+            android:textColor="@color/widget_text_brand"
+            android:textSize="11dp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/wl_next"
+            android:layout_width="26dp"
+            android:layout_height="24dp"
+            android:background="@drawable/bg_pill_subtle"
+            android:gravity="center"
+            android:text="›"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="15dp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="3dp"
+        android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="日" android:textColor="@color/day_statutory_text" android:textSize="10dp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="一" android:textColor="@color/widget_text_secondary" android:textSize="10dp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="二" android:textColor="@color/widget_text_secondary" android:textSize="10dp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="三" android:textColor="@color/widget_text_secondary" android:textSize="10dp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="四" android:textColor="@color/widget_text_secondary" android:textSize="10dp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="五" android:textColor="@color/widget_text_secondary" android:textSize="10dp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="六" android:textColor="@color/day_rest_text" android:textSize="10dp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <LinearLayout android:id="@+id/wl_row_0" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/wl_cell_0"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_0"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_1"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_2"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_3"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_4"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_5"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_5"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_5"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_5"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_6"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_6"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/wl_row_1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/wl_cell_7"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_7"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_7"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_7"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_8"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_8"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_8"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_8"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_9"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_9"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_9"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_9"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_10"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_10"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_10"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_10"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_11"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_11"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_11"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_11"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_12"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_12"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_13"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_13"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_13"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_13"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/wl_row_2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/wl_cell_14"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_14"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_14"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_14"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_15"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_15"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_15"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_15"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_16"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_16"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_16"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_16"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_17"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_17"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_17"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_17"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_18"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_18"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_18"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_18"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_19"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_19"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_19"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_19"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_20"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_20"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_20"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_20"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/wl_row_3" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/wl_cell_21"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_21"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_21"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_21"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_22"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_22"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_22"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_22"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_23"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_23"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_23"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_23"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_24"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_24"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_24"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_24"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_25"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_25"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_25"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_25"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_26"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_26"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_26"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_26"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_27"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_27"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_27"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_27"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/wl_row_4" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/wl_cell_28"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_28"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_28"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_28"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_29"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_29"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_29"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_29"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_30"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_30"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_30"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_30"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_31"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_31"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_31"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_31"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_32"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_32"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_32"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_32"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_33"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_33"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_34"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_34"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_34"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_34"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/wl_row_5" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/wl_cell_35"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_35"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_35"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_35"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_36"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_36"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_36"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_36"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_37"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_37"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_37"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_37"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_38"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_38"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_38"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_38"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_39"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_39"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_39"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_39"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_40"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_40"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_40"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_40"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wl_cell_41"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_margin="1.5dp"
+                android:background="@drawable/bg_day_work">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1dp">
+
+                    <TextView
+                        android:id="@+id/wl_num_41"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/widget_text_primary"
+                        android:textSize="12dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wl_tag_41"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textSize="8.5dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/wl_dot_41"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_widget_todo_dot"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- 底部 2 行高优待办栏 -->
+    <LinearLayout
+        android:id="@+id/wl_todo_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:background="@drawable/bg_widget_inner"
+        android:orientation="vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="5dp">
+
+        <TextView
+            android:id="@+id/wl_todo_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="今日暂无待办"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="10.5dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/wl_todo_row_0"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/wl_todo_check_0"
+                android:layout_width="22dp"
+                android:layout_height="20dp"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="○"
+                android:textColor="@color/widget_text_brand"
+                android:textSize="13.5dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/wl_todo_title_0"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text=""
+                android:textColor="@color/widget_text_primary"
+                android:textSize="11dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/wl_todo_meta_0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text=""
+                android:textColor="@color/widget_text_secondary"
+                android:textSize="10dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/wl_todo_row_1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/wl_todo_check_1"
+                android:layout_width="22dp"
+                android:layout_height="20dp"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="○"
+                android:textColor="@color/widget_text_brand"
+                android:textSize="13.5dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/wl_todo_title_1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text=""
+                android:textColor="@color/widget_text_primary"
+                android:textSize="11dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/wl_todo_meta_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text=""
+                android:textColor="@color/widget_text_secondary"
+                android:textSize="10dp" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/wlFooterBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_widget_inner"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="6dp">
+
+        <TextView
+            android:id="@+id/tvLargeWidgetCountdown"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="距休息还有 2 天"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="11dp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvLargeWidgetMonthSummary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_primary"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
+            android:text="本月 工23 · 休8"
+            android:textColor="@color/widget_text_brand"
+            android:textSize="10dp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>
+
+</FrameLayout>

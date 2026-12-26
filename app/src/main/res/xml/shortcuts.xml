@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="shortcut_missing_punch"
+        android:enabled="true"
+        android:icon="@drawable/ic_nav_guard"
+        android:shortcutShortLabel="@string/shortcut_missing_punch_short"
+        android:shortcutLongLabel="@string/shortcut_missing_punch_long">
+        <intent
+            android:action="com.nsj.workcalendar.guard.SHORTCUT_MISSING_PUNCH"
+            android:targetPackage="com.nsj.workcalendar.guard"
+            android:targetClass="com.nsj.workcalendar.guard.ui.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="shortcut_month_stats"
+        android:enabled="true"
+        android:icon="@drawable/ic_chart_bar"
+        android:shortcutShortLabel="@string/shortcut_month_stats_short"
+        android:shortcutLongLabel="@string/shortcut_month_stats_long">
+        <intent
+            android:action="com.nsj.workcalendar.guard.SHORTCUT_MONTH_STATS"
+            android:targetPackage="com.nsj.workcalendar.guard"
+            android:targetClass="com.nsj.workcalendar.guard.ui.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="shortcut_quick_mark"
+        android:enabled="true"
+        android:icon="@drawable/ic_check_circle"
+        android:shortcutShortLabel="@string/shortcut_quick_mark_short"
+        android:shortcutLongLabel="@string/shortcut_quick_mark_long">
+        <intent
+            android:action="com.nsj.workcalendar.guard.SHORTCUT_QUICK_MARK"
+            android:targetPackage="com.nsj.workcalendar.guard"
+            android:targetClass="com.nsj.workcalendar.guard.ui.MainActivity" />
+    </shortcut>
+</shortcuts>

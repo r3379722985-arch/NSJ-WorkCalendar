@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Calendar body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,35 C30,31.69 32.69,29 36,29 L72,29 C75.31,29 78,31.69 78,35 L78,72 C78,75.31 75.31,78 72,78 L36,78 C32.69,78 30,75.31 30,72 Z" />
+    <!-- Calendar top bar -->
+    <path
+        android:fillColor="#DBEAFE"
+        android:pathData="M30,35 C30,31.69 32.69,29 36,29 L72,29 C75.31,29 78,31.69 78,35 L78,43 L30,43 Z" />
+    <!-- Calendar rings -->
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M41,24 L45,24 C46.1,24 47,24.9 47,26 L47,33 C47,34.1 46.1,35 45,35 L41,35 C39.9,35 39,34.1 39,33 L39,26 C39,24.9 39.9,24 41,24 Z" />
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M63,24 L67,24 C68.1,24 69,24.9 69,26 L69,33 C69,34.1 68.1,35 67,35 L63,35 C61.9,35 61,34.1 61,33 L61,26 C61,24.9 61.9,24 63,24 Z" />
+    <!-- Calendar grid dots -->
+    <path android:fillColor="#93C5FD" android:pathData="M37,49 h7 v6 h-7 z M48,49 h7 v6 h-7 z M37,59 h7 v6 h-7 z M48,59 h7 v6 h-7 z" />
+    <!-- Emerald guard badge -->
+    <path
+        android:fillColor="#10B981"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:pathData="M67,52 C74.73,52 81,58.27 81,66 C81,73.73 74.73,80 67,80 C59.27,80 53,73.73 53,66 C53,58.27 59.27,52 67,52 Z" />
+    <!-- Checkmark inside guard badge -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M61.5,66.2 L65.4,70.1 L73,62.2" />
+</vector>
